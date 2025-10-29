@@ -1,6 +1,5 @@
 package com.marketplace.marketrestapi.service;
 
-import com.marketplace.marketrestapi.controler.dto.UserDto;
 import com.marketplace.marketrestapi.entity.User;
 import com.marketplace.marketrestapi.exception.UserNotFoundException;
 import com.marketplace.marketrestapi.repository.UserRepository;
@@ -8,7 +7,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -19,10 +17,7 @@ public class DefaultUserService implements UserService{
 
 
     @Override
-    public void createUser(UserDto userDto) {
-        User user = new User();
-        user.setUsername(userDto.getUsername());
-        user.setEmail(userDto.getEmail());
+    public void createUser(User user) {
         userRepository.save(user);
     }
 

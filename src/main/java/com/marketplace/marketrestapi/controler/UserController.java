@@ -1,6 +1,5 @@
 package com.marketplace.marketrestapi.controler;
 
-import com.marketplace.marketrestapi.controler.dto.UserDto;
 import com.marketplace.marketrestapi.entity.User;
 import com.marketplace.marketrestapi.service.UserService;
 import lombok.RequiredArgsConstructor;
@@ -18,14 +17,18 @@ public class UserController {
     private final UserService userService;
 
     @PostMapping
-    public ResponseEntity<UserDto> createUser(@RequestBody UserDto userDto){
-        userService.createUser(userDto);
-        return new ResponseEntity<>(HttpStatus.CREATED);
+    public ResponseEntity<UserResponse> createUser(@RequestBody final UserRequest request){
+        final User user = new User();
+        user.setUsername(request.username());
+        user.setEmail(request.email());
+        this.userService.createUser(user);
+        final UserResponse response =new UserResponse(user.getId(),user.getUsername(),user.getEmail());
+        return new ResponseEntity<>(response,HttpStatus.CREATED);
     }
 
     @GetMapping
     public ResponseEntity<List<User>> alluser() {
-       List<User> users = userService.allUser();
+       final List<User> users = this.userService.allUser();
        return new ResponseEntity<>(users,HttpStatus.OK);
     }
 

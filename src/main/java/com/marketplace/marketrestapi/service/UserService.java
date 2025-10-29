@@ -1,14 +1,12 @@
 package com.marketplace.marketrestapi.service;
 
-import com.marketplace.marketrestapi.controler.dto.UserDto;
 import com.marketplace.marketrestapi.entity.User;
 
 import java.util.List;
-import java.util.Optional;
 
 public interface UserService {
 
-     void createUser (UserDto userDto);
+     void createUser (User user);
 
      List<User> allUser();
 
