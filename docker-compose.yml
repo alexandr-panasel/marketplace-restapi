@@ -1,22 +1,20 @@
 services:
-  db:
-    container_name: postgress-marketplace-container
-    image: postgres:latest
+  postgresql:
+    container_name: postgresql
+    image: postgres:alpine
     environment:
       POSTGRES_USER: utest
       POSTGRES_PASSWORD: upass
-      PGDATA: /data/postgres
-    volumes:
-      - db:/data/postgres
+      POSTGRES_DB: marketplace
     ports:
-      - "5332:5432"
-    networks:
-      - db
-    restart: unless-stopped
+      - "5432:5432"
 
-networks:
-  db:
-    driver: bridge
-
-volumes:
-  db:
+  pgadmin:
+    container_name: pgadmin
+    image: dpage/pgadmin4
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: hydra@mail.com
+      PGADMIN_DEFAULT_PASSWORD: cerberus
+    ports:
+      - "8888:80"
