@@ -1,5 +1,6 @@
 package com.marketplace.marketrestapi.controler;
 
-public record UserRequest (String username,String email){
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 
-}
+public record UserRequest(@NotBlank String username, @NotBlank @Email String email) {}

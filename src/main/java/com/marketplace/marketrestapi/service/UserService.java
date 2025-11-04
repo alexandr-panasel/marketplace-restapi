@@ -1,19 +1,17 @@
 package com.marketplace.marketrestapi.service;
 
 import com.marketplace.marketrestapi.entity.User;
-
 import java.util.List;
 
 public interface UserService {
 
-     void createUser (User user);
+  void createUser(User user);
 
-     List<User> allUser();
+  List<User> listUsers();
 
-    User getUserById(Long id);
+  User getUserById(Long id);
 
-    User updateUser(Long id, User user);
+  User updateUser(Long id, User user);
 
-    void deleteUser(Long id);
-
+  void deleteUser(Long id);
 }
