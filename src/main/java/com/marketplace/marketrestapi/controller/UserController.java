@@ -1,5 +1,6 @@
-package com.marketplace.marketrestapi.controler;
+package com.marketplace.marketrestapi.controller;
 
+import com.marketplace.marketrestapi.entity.Role;
 import com.marketplace.marketrestapi.entity.User;
 import com.marketplace.marketrestapi.service.UserService;
 import jakarta.validation.Valid;
@@ -52,13 +53,13 @@ public class UserController {
 
   @PutMapping("/{id}")
   public ResponseEntity<UserResponse> updateUser(
-      @PathVariable final Long id, @RequestBody final                   UserRequest request) {
+      @PathVariable final Long id, @RequestBody final UserRequest request) {
     final User user = new User();
     user.setUsername(request.username());
     user.setEmail(request.email());
     final User userUpdate = this.userService.updateUser(id, user);
     final UserResponse response =
-        new UserResponse(userUpdate.getId(), userUpdate.getUsername(),                     userUpdate.getEmail());
+        new UserResponse(userUpdate.getId(), userUpdate.getUsername(), userUpdate.getEmail());
     log.info("User updated with id = {}", user.getId());
     return new ResponseEntity<>(response, HttpStatus.OK);
   }

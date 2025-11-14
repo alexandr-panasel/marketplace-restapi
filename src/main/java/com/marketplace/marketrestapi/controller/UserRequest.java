@@ -1,4 +1,4 @@
-package com.marketplace.marketrestapi.controler;
+package com.marketplace.marketrestapi.controller;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
